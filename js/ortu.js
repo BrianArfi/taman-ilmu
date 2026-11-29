@@ -8,7 +8,7 @@
   const POIN = [
     '🚫 Tanpa iklan. Tidak ada iklan pihak ketiga, anak tidak akan kepencet iklan.',
     '📴 Main offline. Semua game jalan tanpa internet, cuma papan juara yang butuh internet.',
-    '🔒 Tanpa data pribadi. Tanpa akun dan tanpa nama asli, nama di papan cuma panggilan.',
+    '🔒 Anak tanpa akun dan tanpa nama asli, nama di papan cuma panggilan. Tidak ada pelacak pihak ketiga.',
     '🔊 Suara Bahasa Indonesia. Semua soal dibacakan, cocok untuk anak yang belum lancar membaca.',
     '🕌 Ramah keluarga. Tanpa gambar wajah, tanpa musik, hanya efek suara pendek.',
   ];

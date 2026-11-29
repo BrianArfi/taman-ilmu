@@ -103,7 +103,7 @@
         TI.h('label', { class: 'wl-label' }, 'Nama Ayah/Bunda', nama),
         TI.h('label', { class: 'wl-label' }, 'WhatsApp atau email', kontak),
         TI.h('label', { class: 'wl-label' }, 'Usia anak', usia),
-        TI.h('label', { class: 'wl-check' }, setuju, ' Saya orang tua/wali dan setuju dihubungi tentang kelas ini lewat WhatsApp atau email. Data hanya untuk itu dan bisa dihapus kapan saja.'),
+        TI.h('label', { class: 'wl-check' }, setuju, TI.h('span', null, ' Saya orang tua/wali dan setuju dihubungi tentang kelas ini lewat WhatsApp atau email. Data hanya untuk itu dan bisa dihapus kapan saja. ', TI.h('a', { href: 'privasi.html', target: '_blank', rel: 'noopener' }, 'Baca kebijakan privasi'))),
         pesan, kirim);
       waitlistBox.replaceChildren(form); nama.focus();
     }
