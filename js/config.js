@@ -1,7 +1,7 @@
 /* Konfigurasi papan juara online. Papan mati kalau BOARD_ON false atau URL kosong,
    dan otomatis mati saat dibuka dari file:// (uji otomatis tidak memanggil jaringan). */
 window.TI_CONFIG = {
-  BOARD_URL: 'https://taman-ilmu.43-134-70-149.sslip.io',
+  BOARD_URL: 'https://papan.brianarfi.com',
   SITE_URL: 'https://brianarfi.com/taman-ilmu/',
   BOARD_ON: true,
   // Statistik anonim: kalau true dan online, ringkasan pemakaian dikirim ke BOARD_URL + '/stats'.
