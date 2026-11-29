@@ -123,6 +123,17 @@ def init_db():
         )
         c.execute("CREATE INDEX IF NOT EXISTS ti_snap_player ON ti_snapshots(player_id)")
         c.execute(
+            """CREATE TABLE IF NOT EXISTS ti_waitlist (
+                 id INTEGER PRIMARY KEY AUTOINCREMENT,
+                 parent_name TEXT NOT NULL,
+                 contact TEXT NOT NULL UNIQUE,
+                 contact_kind TEXT NOT NULL,
+                 child_age INTEGER NOT NULL,
+                 source TEXT NOT NULL,
+                 consent INTEGER NOT NULL,
+                 created_at TEXT NOT NULL)"""
+        )
+        c.execute(
             """CREATE TABLE IF NOT EXISTS ti_events (
                  id INTEGER PRIMARY KEY AUTOINCREMENT,
                  player_id TEXT NOT NULL,
@@ -300,6 +311,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.post_stats()
             if u.path == "/stats/event":
                 return self.post_event()
+            if u.path == "/waitlist":
+                return self.post_waitlist()
             if u.path != "/score":
                 return self._json(404, {"ok": False, "error": "path tidak ada"})
             b, gagal = self._read_json(MAX_BODY)
@@ -452,6 +465,46 @@ class Handler(BaseHTTPRequestHandler):
             )
         return self._json(200, {"ok": True})
 
+    def post_waitlist(self):
+        # Waitlist kelas: hanya data ORANG TUA (nama panggilan + WA/email), dengan persetujuan.
+        b, gagal = self._read_json(2048)
+        if gagal:
+            return
+        if not isinstance(b, dict):
+            return self._json(400, {"ok": False, "error": "format salah"})
+        xff = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
+        if not rate_ok("w:" + xff, 8):
+            return self._json(429, {"ok": False, "error": "kebanyakan kirim"})
+        name = re.sub(r"\s+", " ", str(b.get("nama") or "")).strip()[:60]
+        contact = re.sub(r"[\s\-().]", "", str(b.get("kontak") or ""))[:80]
+        age = b.get("usia")
+        src = re.sub(r"[^a-z0-9_-]", "", str(b.get("src") or "")[:30].lower()) or "langsung"
+        if len(name) < 2:
+            return self._json(400, {"ok": False, "error": "nama minimal 2 huruf"})
+        if b.get("setuju") is not True:
+            return self._json(400, {"ok": False, "error": "perlu persetujuan"})
+        if not _is_int(age) or not (4 <= age <= 12):
+            return self._json(400, {"ok": False, "error": "usia anak 4-12"})
+        if re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", contact):
+            kind = "email"
+            contact = contact.lower()
+        elif re.match(r"^\+?\d{8,15}$", contact):
+            kind = "wa"
+        else:
+            return self._json(400, {"ok": False, "error": "isi WA atau email yang benar"})
+        with db() as c:
+            try:
+                c.execute(
+                    "INSERT INTO ti_waitlist (parent_name, contact, contact_kind, child_age,"
+                    " source, consent, created_at) VALUES (?,?,?,?,?,1,?)",
+                    (name, contact, kind, age, src, now_wib().isoformat(timespec="seconds")),
+                )
+                dup = False
+            except sqlite3.IntegrityError:
+                dup = True
+            n = c.execute("SELECT COUNT(*) n FROM ti_waitlist").fetchone()["n"]
+        return self._json(200, {"ok": True, "sudah_terdaftar": dup, "jumlah": n})
+
     def stats_summary(self):
         now = now_wib()
         day = now.date().isoformat()
@@ -476,8 +529,10 @@ class Handler(BaseHTTPRequestHandler):
                 " COALESCE(SUM(kind='finish'),0) f FROM ti_events WHERE week_key=?",
                 (wk,),
             ).fetchone()
+        with db() as c:
+            wl = c.execute("SELECT COUNT(*) n FROM ti_waitlist").fetchone()["n"]
         return self._json(200, {
-            "ok": True,
+            "ok": True, "waitlist": wl,
             "visitors": tot["v"], "plays": tot["p"],
             "finishes": tot["f"], "shares": tot["s"],
             "day": {"date": day, "players": ev_day["p"], "plays": ev_day["n"],

@@ -53,13 +53,65 @@
 
   // ---------- halaman kelas: jualan kelas bikin game untuk anak ----------
   function kelasScreen() {
+    // Waitlist: hanya data ORANG TUA, di balik gerbang hitung dewasa. Tidak ada harga di sini.
+    const waitlistBox = TI.h('div', { class: 'kelas-wl' });
+    const srcParam = (() => {
+      try {
+        const q = new URLSearchParams(location.search).get('src');
+        if (q) localStorage.setItem('tamanIlmu.src', q.slice(0, 30));
+        return localStorage.getItem('tamanIlmu.src') || '';
+      } catch (e) { return ''; }
+    })();
+    function tampilGerbang() {
+      const a = 6 + Math.floor(Math.random() * 4), b = 7 + Math.floor(Math.random() * 3);
+      const inp = TI.h('input', { type: 'number', inputmode: 'numeric', class: 'wl-input', 'aria-label': 'Jawaban' });
+      const salah = TI.h('p', { class: 'wl-err', role: 'alert' }, '');
+      const form = TI.h('form', { class: 'wl-form', onsubmit: (e) => {
+        e.preventDefault();
+        if (Number(inp.value) === a * b) tampilForm();
+        else { salah.textContent = 'Belum tepat, coba lagi ya.'; inp.value = ''; }
+      } },
+        TI.h('p', { class: 'wl-label' }, 'Khusus orang tua. Berapa ' + a + ' × ' + b + '?'), inp, salah,
+        TI.h('button', { type: 'submit', class: 'ti-btn' }, 'Lanjut'));
+      waitlistBox.replaceChildren(form); inp.focus();
+    }
+    function tampilForm() {
+      const nama = TI.h('input', { type: 'text', class: 'wl-input', maxlength: '60', autocomplete: 'name', required: 'required', 'aria-label': 'Nama orang tua' });
+      const kontak = TI.h('input', { type: 'text', class: 'wl-input', maxlength: '80', autocomplete: 'email', required: 'required', placeholder: 'No. WA atau email', 'aria-label': 'WhatsApp atau email' });
+      const usia = TI.h('select', { class: 'wl-input', 'aria-label': 'Usia anak' },
+        ...[7, 8, 9, 10, 11, 12, 6, 5, 4].map((n) => TI.h('option', { value: String(n) }, n + ' tahun')));
+      const setuju = TI.h('input', { type: 'checkbox', id: 'wl-setuju' });
+      const pesan = TI.h('p', { class: 'wl-err', role: 'alert' }, '');
+      const kirim = TI.h('button', { type: 'submit', class: 'ti-btn' }, 'Masuk Daftar Tunggu');
+      const form = TI.h('form', { class: 'wl-form', onsubmit: async (e) => {
+        e.preventDefault();
+        pesan.textContent = '';
+        if (!setuju.checked) { pesan.textContent = 'Centang persetujuan dulu ya.'; return; }
+        if (location.protocol === 'file:' || !CFG.BOARD_URL) { pesan.textContent = 'Pendaftaran hanya bisa dari situs resmi.'; return; }
+        kirim.disabled = true;
+        try {
+          const r = await fetch(CFG.BOARD_URL + '/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nama: nama.value, kontak: kontak.value, usia: Number(usia.value), setuju: true, src: srcParam }),
+            signal: AbortSignal.timeout(8000) });
+          const j = await r.json();
+          if (!j.ok) { pesan.textContent = j.error || 'Gagal mendaftar, coba lagi.'; kirim.disabled = false; return; }
+          if (TI.Stats) TI.Stats.track('promo_click', { id: 'kelas-waitlist' });
+          waitlistBox.replaceChildren(TI.h('p', { class: 'wl-ok', role: 'status' },
+            j.sudah_terdaftar ? 'Kamu sudah terdaftar. Kami kabari begitu jadwal dan biaya siap.' : 'Terima kasih! Kamu masuk daftar tunggu. Kami kabari begitu jadwal dan biaya siap. Tidak ada tagihan sekarang.'));
+        } catch (err) { pesan.textContent = 'Koneksi bermasalah, coba lagi.'; kirim.disabled = false; }
+      } },
+        TI.h('label', { class: 'wl-label' }, 'Nama Ayah/Bunda', nama),
+        TI.h('label', { class: 'wl-label' }, 'WhatsApp atau email', kontak),
+        TI.h('label', { class: 'wl-label' }, 'Usia anak', usia),
+        TI.h('label', { class: 'wl-check' }, setuju, ' Saya orang tua/wali dan setuju dihubungi tentang kelas ini lewat WhatsApp atau email. Data hanya untuk itu dan bisa dihapus kapan saja.'),
+        pesan, kirim);
+      waitlistBox.replaceChildren(form); nama.focus();
+    }
     const daftar = TI.h('button', { type: 'button', class: 'ti-btn kelas-cta', onclick: () => {
       TI.sfx('tap');
       if (TI.Stats) TI.Stats.track('promo_click', { id: 'kelas-daftar' });
-      const url = CFG.KELAS_URL || '';
-      if (/^https?:/i.test(url)) window.open(url, '_blank', 'noopener');
-      else TI.toast('📝', 'Pendaftaran segera dibuka. Tunggu kabar dari kami ya.');
-    } }, 'Daftar Sekarang');
+      tampilGerbang();
+    } }, 'Masuk Daftar Tunggu');
     return TI.page('Bikin Game Sendiri!', 'Kelas online untuk anak: dari main game jadi bikin game.',
       TI.h('div', { class: 'kelas-hero pop-in' },
         TI.h('span', { class: 'kelas-icon', 'aria-hidden': 'true' }, '🎮'),
@@ -69,8 +121,8 @@
           TI.h('li', null, '🕌 Proyek pertamanya game edukasi Islami.'),
           TI.h('li', null, '🏠 Orang tua bisa mendampingi dari rumah.'),
           TI.h('li', null, '🏅 Pulang bawa game jadi karya sendiri.')),
-        daftar,
-        TI.h('p', { class: 'kelas-note' }, 'Untuk anak 7 sampai 12 tahun. Jadwal dan biaya menyusul, amankan kursi dulu.')));
+        daftar, waitlistBox,
+        TI.h('p', { class: 'kelas-note' }, 'Untuk anak 7 sampai 12 tahun. Jadwal dan biaya menyusul. Daftar tunggu gratis, tidak ada tagihan.')));
   }
 
   TI.Promo = { banner };

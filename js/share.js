@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const TI = window.TI;
-  const BASE = (window.TI_CONFIG && window.TI_CONFIG.SITE_URL) || 'https://brianarfi.github.io/taman-ilmu/';
+  const BASE = (window.TI_CONFIG && window.TI_CONFIG.SITE_URL) || 'https://brianarfi.com/taman-ilmu/';
 
   function inviteURL() {
     const nama = (TI.state.profile && TI.state.profile.nama) || '';

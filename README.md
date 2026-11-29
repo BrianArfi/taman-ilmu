@@ -9,7 +9,7 @@ Buka https://brianarfi.github.io/taman-ilmu/ (atau klik dua kali `index.html` un
 - Soal dibacakan suara bahasa Indonesia (tombol 🔊 di bar soal untuk mengulang). Suara terbaik di Edge (Microsoft Gadis). Ucapan istilah Arab memakai kamus yang sama dengan video kisah nabi: "Allah" dibaca "aul loh".
 - Tombol 🔇 di beranda mematikan semua suara. Escape atau tombol ← kembali ke menu.
 - Tidak ada musik, hanya efek suara pendek. Tidak ada gambar wajah atau mata.
-- **Game Gratis Hari Ini**: tiap hari satu game yang masih terkunci dibuka otomatis tanpa syarat, besok ganti lagi. Kartunya tampil di beranda dengan tombol Main Gratis.
+- **Game Tantangan Hari Ini**: tiap hari satu game yang belum terbuka bisa langsung dimainkan tanpa syarat, besok ganti lagi. Kartunya tampil di beranda dengan tombol Main Gratis.
 
 ## Level, lencana, papan juara
 

@@ -2,7 +2,7 @@
    dan otomatis mati saat dibuka dari file:// (uji otomatis tidak memanggil jaringan). */
 window.TI_CONFIG = {
   BOARD_URL: 'https://taman-ilmu.43-134-70-149.sslip.io',
-  SITE_URL: 'https://brianarfi.github.io/taman-ilmu/',
+  SITE_URL: 'https://brianarfi.com/taman-ilmu/',
   BOARD_ON: true,
   // Statistik anonim: kalau true dan online, ringkasan pemakaian dikirim ke BOARD_URL + '/stats'.
   // Tanpa server statistik pun dashboard lokal (#/statistik) tetap jalan penuh.
