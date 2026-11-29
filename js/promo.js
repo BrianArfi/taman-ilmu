@@ -57,8 +57,8 @@
     const waitlistBox = TI.h('div', { class: 'kelas-wl' });
     const srcParam = (() => {
       try {
-        const q = new URLSearchParams(location.search).get('src');
-        if (q) localStorage.setItem('tamanIlmu.src', q.slice(0, 30));
+        const q = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
+        if (q && /^[a-z0-9_-]{1,30}$/.test(q) && !localStorage.getItem('tamanIlmu.src')) localStorage.setItem('tamanIlmu.src', q);
         return localStorage.getItem('tamanIlmu.src') || '';
       } catch (e) { return ''; }
     })();

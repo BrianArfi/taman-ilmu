@@ -4,7 +4,7 @@
      jadi versi baru tiba di kunjungan berikutnya. Panggilan API (papan, statistik, waitlist) beda origin,
      tidak pernah disentuh.
    - Naikkan V setiap rilis supaya cache lama dibuang. */
-const V = 'ti-sw-5';
+const V = 'ti-sw-6';
 
 function daftarAset(html, base) {
   const out = new Set(['./', 'index.html', 'manifest.webmanifest']);

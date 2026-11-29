@@ -27,6 +27,20 @@
   const dayKey = () => (TI.Progression ? TI.Progression.dayKey()
     : new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10));
   const online = () => location.protocol !== 'file:' && CFG.STATS_ON !== false && CFG.STATS_UP === true && !!CFG.BOARD_URL;
+  // Kanal asal tautan (?src=label): ditangkap sekali saat halaman dimuat, src pertama menang.
+  // Kunci sama dengan waitlist di promo.js.
+  const SRC_KEY = 'tamanIlmu.src';
+  const SRC_RE = /^[a-z0-9_-]{1,30}$/;
+  function captureSrc() {
+    try {
+      const have = localStorage.getItem(SRC_KEY);
+      if (have) return have;
+      const q = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
+      if (SRC_RE.test(q)) { localStorage.setItem(SRC_KEY, q); return q; }
+    } catch (e) { /* mode privat */ }
+    return '';
+  }
+  const mySrc = captureSrc();
   const me = () => (TI.state.profile && TI.state.profile.playerId) || '';
 
   function gstat(gid) {
@@ -48,6 +62,7 @@
           shares: S.shares, challenges: S.challenges, cards: S.cards,
           per_game: S.perGame, client_time: Date.now(),
         };
+        if (mySrc) body.src = mySrc;
         fetch(CFG.BOARD_URL + '/stats', { method: 'POST', mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body),
           signal: AbortSignal.timeout(6000) }).catch(() => {});

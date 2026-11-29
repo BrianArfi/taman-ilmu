@@ -31,6 +31,7 @@ GID_RE = re.compile(r"^[a-z0-9-]{1,40}$")
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SNAP_FIELDS = ("visits", "days_active", "plays", "finishes", "stars", "shares",
                "challenges", "cards")
+SRC_RE = re.compile(r"^[a-z0-9_-]{1,30}$")
 SNAP_MAX = 1000000  # counter kumulatif seumur hidup per perangkat
 
 _rate_lock = threading.Lock()
@@ -147,6 +148,12 @@ def init_db():
         c.execute("CREATE INDEX IF NOT EXISTS ti_ev_day ON ti_events(day, gid)")
         c.execute("CREATE INDEX IF NOT EXISTS ti_ev_week ON ti_events(week_key, gid)")
         c.execute("CREATE INDEX IF NOT EXISTS ti_ev_gid ON ti_events(gid)")
+        c.execute(
+            """CREATE TABLE IF NOT EXISTS ti_sources (
+                 player_id TEXT PRIMARY KEY,
+                 src TEXT NOT NULL,
+                 first_seen TEXT NOT NULL)"""
+        )
 
 
 def validate_score(b):
@@ -439,6 +446,12 @@ class Handler(BaseHTTPRequestHandler):
                  float(b.get("client_time") or time.time()),
                  now.isoformat(timespec="seconds")),
             )
+        # src opsional (kanal asal tautan): label tidak sah diabaikan diam-diam, src pertama menang.
+        src = b.get("src")
+        if isinstance(src, str) and SRC_RE.match(src.lower()):
+            with db() as c:
+                c.execute("INSERT OR IGNORE INTO ti_sources (player_id, src, first_seen) VALUES (?,?,?)",
+                          (pid, src.lower(), now.isoformat(timespec="seconds")))
         # per_game divalidasi tapi tidak disimpan: data per game datang dari /stats/event.
         return self._json(200, {"ok": True})
 
@@ -531,8 +544,10 @@ class Handler(BaseHTTPRequestHandler):
             ).fetchone()
         with db() as c:
             wl = c.execute("SELECT COUNT(*) n FROM ti_waitlist").fetchone()["n"]
+            sources = {r["src"]: r["n"] for r in c.execute(
+                "SELECT src, COUNT(*) n FROM ti_sources GROUP BY src ORDER BY n DESC, src LIMIT 100")}
         return self._json(200, {
-            "ok": True, "waitlist": wl,
+            "ok": True, "waitlist": wl, "sources": sources,
             "visitors": tot["v"], "plays": tot["p"],
             "finishes": tot["f"], "shares": tot["s"],
             "day": {"date": day, "players": ev_day["p"], "plays": ev_day["n"],
