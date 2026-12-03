@@ -205,7 +205,7 @@ fs.rmSync(path.join(root, 'kategori'), { recursive: true, force: true });
 games.forEach(tulisGame);
 Object.keys(KAT).forEach(tulisKategori);
 
-const urls = [...Object.keys(KAT).map(urlKat), ...games.map(urlGame)];
+const urls = [BASE + 'guru/', ...Object.keys(KAT).map(urlKat), ...games.map(urlGame)]; // guru/ ditulis tangan, bukan hasil generator
 fs.writeFileSync(path.join(root, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map((u) => `  <url>\n    <loc>${u}</loc>\n  </url>`).join('\n') + `\n</urlset>\n`);

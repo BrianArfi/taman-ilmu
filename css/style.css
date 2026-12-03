@@ -618,3 +618,13 @@ button, a, [role="button"], .choice, input[type="range"] { touch-action: manipul
 .wl-ok { margin: 0; padding: 14px; border-radius: 12px; background: #e6f6ee; font-weight: 700; }
 @keyframes wl-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .wl-form { animation: none; } }
+
+/* ---------- Mode proyektor (?proyektor=1): kelas, dilihat dari belakang ---------- */
+html.proyektor { --bg: #000; --ink: #fff; --muted: #ffe27a; --card: #111; --line: #ffd23f; --shadow: #ffd23f; }
+html.proyektor body { font-size: 24px; background: #000; }
+html.proyektor .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 20px; }
+html.proyektor .card { border: 3px solid #ffd23f; border-top-width: 8px; min-height: 140px; box-shadow: none; }
+html.proyektor .card-title { font-size: 1.6rem; }
+html.proyektor .card-desc, html.proyektor .card-nilai, html.proyektor .card-stars, html.proyektor .card-pop, html.proyektor .card-foot, html.proyektor .card-cat, html.proyektor .home-foot { display: none; }
+html.proyektor .ti-btn { min-height: 80px; font-size: 1.7rem; padding: 14px 40px; }
+html.proyektor .tab { font-size: 1.3rem; min-height: 56px; }

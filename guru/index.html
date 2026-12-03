@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Untuk Guru: Taman Ilmu di Kelas | Taman Ilmu</title>
+<meta name="description" content="Panduan singkat untuk guru TK, TPA, dan SD memakai Taman Ilmu di kelas: 99 game gratis, tanpa iklan, tanpa akun, mode proyektor, dan pesan siap salin untuk wali murid.">
+<link rel="canonical" href="https://brianarfi.com/taman-ilmu/guru/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Taman Ilmu">
+<meta property="og:title" content="Untuk Guru: Taman Ilmu di Kelas">
+<meta property="og:description" content="99 game belajar gratis untuk kelas TK, TPA, dan SD. Tanpa iklan, tanpa akun, ada mode proyektor.">
+<meta property="og:url" content="https://brianarfi.com/taman-ilmu/guru/">
+<meta property="og:image" content="https://brianarfi.com/og-default.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: only light; --bg: #fff8ec; --ink: #3b2f2f; --muted: #6b5b5b; --card: #fff; --line: #e7d9bd; --link: #1d56c8; --btn: #1d56c8; --btn-ink: #fff; --kotak: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 20px 56px; }
+  h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 1.25rem; margin: 30px 0 8px; }
+  h3 { font-size: 1.05rem; margin: 0 0 4px; }
+  p, li { margin: 0 0 10px; }
+  ul { padding-left: 22px; }
+  a { color: var(--link); }
+  .meta { color: var(--muted); font-size: 0.92rem; }
+  .kotak { background: var(--kotak); border-radius: 14px; padding: 14px 16px; box-shadow: 0 3px 0 var(--line); border: 2px solid transparent; margin: 0 0 14px; }
+  .btn { display: inline-block; font: inherit; font-weight: 700; background: var(--btn); color: var(--btn-ink); border: 0; border-radius: 999px; padding: 10px 22px; min-height: 44px; cursor: pointer; text-decoration: none; }
+  .btn.ghost { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+  .aksi { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .pesan { white-space: pre-line; background: #fffdf8; border-radius: 10px; padding: 10px 12px; border: 1px dashed var(--line); margin: 6px 0 10px; }
+  .status { min-height: 1.4em; font-size: 0.92rem; color: #0a7a4f; font-weight: 700; }
+  .proyektor-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  /* Mode proyektor: huruf besar, kontras tinggi, elemen kecil disembunyikan */
+  html.proyektor { --bg: #000; --ink: #fff; --muted: #ffe27a; --card: #111; --line: #ffd23f; --link: #ffe27a; --btn: #ffd23f; --btn-ink: #000; --kotak: #111; }
+  html.proyektor body { font-size: 28px; line-height: 1.5; }
+  html.proyektor main { max-width: 1100px; }
+  html.proyektor h1 { font-size: 3rem; }
+  html.proyektor h2 { font-size: 2.1rem; }
+  html.proyektor h3 { font-size: 1.6rem; }
+  html.proyektor .kotak { border-color: var(--line); box-shadow: none; }
+  html.proyektor .btn { font-size: 1.5rem; min-height: 72px; padding: 14px 36px; }
+  html.proyektor .btn.ghost { box-shadow: inset 0 0 0 3px var(--line); }
+  html.proyektor .pesan { background: #000; border-color: var(--line); }
+  html.proyektor .kecil, html.proyektor .meta, html.proyektor footer { display: none; }
+  @media (prefers-reduced-motion: no-preference) { .btn { transition: transform 120ms ease-out; } .btn:active { transform: scale(0.97); } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kecil"><a href="../">&larr; Kembali ke Taman Ilmu</a></p>
+  <h1>Untuk Guru</h1>
+  <p class="meta">Panduan singkat memakai Taman Ilmu di kelas TK, TPA, dan SD.</p>
+
+  <div class="kotak proyektor-bar" id="bar-proyektor">
+    <button type="button" class="btn" id="tombol-proyektor" aria-pressed="false">Mode Proyektor: mati</button>
+    <span class="kecil">Huruf dan tombol membesar, warna kontras tinggi, supaya terbaca dari belakang kelas.</span>
+  </div>
+
+  <h2>Apa itu Taman Ilmu</h2>
+  <div class="kotak">
+    <p>Taman Ilmu adalah kumpulan 99 mini game belajar untuk anak TK dan SD: agama Islam, matematika, sains, dan logika.</p>
+    <ul>
+      <li>Gratis, tanpa iklan, dan anak tidak perlu membuat akun.</li>
+      <li>Soal dibacakan dengan suara Bahasa Indonesia, jadi anak yang belum lancar membaca tetap bisa ikut.</li>
+      <li>Setelah dibuka sekali dengan internet, game bisa dimainkan tanpa internet. Hanya papan juara yang butuh internet.</li>
+      <li>Jalan di browser HP, tablet, atau laptop. Tidak ada yang perlu dipasang.</li>
+    </ul>
+  </div>
+
+  <h2>Cara pakai di kelas</h2>
+  <div class="kotak">
+    <h3>1. Pembuka 5 menit</h3>
+    <p>Tampilkan satu game di proyektor, lalu minta kelas menjawab bersama sebelum Bapak atau Ibu mengetuk jawabannya. Cocok dengan <a href="../game/bentuk/">Kenal Bentuk</a> atau <a href="../game/hitung/">Ayo Berhitung</a> untuk TK dan SD kelas awal, dan <a href="../game/hijaiyah/">Tebak Huruf Hijaiyah</a> untuk kelas TPA.</p>
+  </div>
+  <div class="kotak">
+    <h3>2. Stasiun kelompok</h3>
+    <p>Siapkan tiga perangkat, satu game per stasiun, dan putar kelompok setiap 8 sampai 10 menit. Contoh urutan: <a href="../game/kartu/">Kartu Pasangan</a>, <a href="../game/pola/">Lanjutkan Pola</a>, dan <a href="../game/magnet/">Ajaib Magnet</a>. Anak yang menunggu giliran bisa menjadi penebak.</p>
+  </div>
+  <div class="kotak">
+    <h3>3. Penutup atau ulasan</h3>
+    <p>Setelah pelajaran sains, tutup dengan satu game sebagai tebak-tebakan seisi kelas, misalnya <a href="../game/apung/">Tenggelam atau Terapung</a> atau <a href="../game/warna/">Lab Warna &amp; Pelangi</a>. Setelah belajar tentang jam, <a href="../game/jam/">Jam Berapa?</a> bisa jadi pengulangan yang menyenangkan.</p>
+  </div>
+  <p>Semua judul di atas ada di daftar game. Kategori lainnya bisa dilihat di <a href="../kategori/matematika/">Matematika</a>, <a href="../kategori/sains/">Sains</a>, <a href="../kategori/logika/">Logika</a>, dan <a href="../kategori/agama-islam/">Agama Islam</a>.</p>
+
+  <h2>Mode proyektor</h2>
+  <div class="kotak">
+    <p>Tombol di bagian atas halaman ini menyalakan mode proyektor di halaman panduan. Untuk daftar game dan permainannya, buka tautan di bawah: huruf lebih besar, warna kontras tinggi, dan keterangan kecil disembunyikan.</p>
+    <div class="aksi">
+      <a class="btn" href="../?proyektor=1&amp;src=guru">Buka game dalam mode proyektor</a>
+      <a class="btn ghost" href="./?proyektor=1">Panduan ini dalam mode proyektor</a>
+    </div>
+    <p class="kecil meta" style="margin-top:10px">Batasan: mode proyektor membesarkan daftar game, tombol, dan teks umum. Tampilan di dalam beberapa game tertentu (papan dan gambar) belum diubah satu per satu.</p>
+  </div>
+
+  <h2>Pesan untuk wali murid</h2>
+  <p>Tiga pesan pendek yang siap disalin ke grup WhatsApp kelas. Silakan ubah sesuai gaya Bapak atau Ibu.</p>
+
+  <div class="kotak">
+    <h3>Pesan singkat</h3>
+    <div class="pesan" id="pesan-1">Selamat siang, Ayah/Bunda. Di kelas kami memakai Taman Ilmu, kumpulan 99 game belajar untuk anak TK dan SD. Gratis, tanpa iklan, dan anak tidak perlu akun. Boleh dicoba di rumah: https://brianarfi.com/taman-ilmu/?src=guru</div>
+    <button type="button" class="btn salin" data-target="pesan-1">Salin</button>
+  </div>
+  <div class="kotak">
+    <h3>Pesan hangat</h3>
+    <div class="pesan" id="pesan-2">Assalamu'alaikum, Ayah/Bunda. Anak-anak senang sekali belajar sambil bermain di Taman Ilmu waktu di kelas. Kalau ada waktu luang di rumah, silakan temani anak bermain 10 sampai 15 menit. Gratis, tanpa iklan, tanpa akun, dan soalnya dibacakan dengan suara Bahasa Indonesia. Tautannya: https://brianarfi.com/taman-ilmu/?src=guru</div>
+    <button type="button" class="btn salin" data-target="pesan-2">Salin</button>
+  </div>
+  <div class="kotak">
+    <h3>Pesan untuk orang tua yang ingin tahu lebih dulu</h3>
+    <div class="pesan" id="pesan-3">Ayah/Bunda, ini info singkat tentang Taman Ilmu yang kami pakai di kelas. Isinya 99 game untuk TK dan SD: agama Islam, matematika, sains, dan logika. Gratis, tanpa iklan, tanpa akun anak, dan setelah dibuka sekali bisa dimainkan tanpa internet. Materi keislaman masih dalam proses ditinjau. Kebijakan privasinya bisa dibaca di https://brianarfi.com/taman-ilmu/privasi.html dan permainannya ada di https://brianarfi.com/taman-ilmu/?src=guru</div>
+    <button type="button" class="btn salin" data-target="pesan-3">Salin</button>
+  </div>
+  <p class="status" id="status-salin" role="status" aria-live="polite"></p>
+
+  <h2>Catatan jujur</h2>
+  <div class="kotak">
+    <p>Materi keislaman di Taman Ilmu masih dalam proses ditinjau. Sampai peninjauan selesai, mohon Bapak atau Ibu menilai sendiri kecocokannya dengan kelas, dan kabari kami kalau menemukan yang perlu diperbaiki.</p>
+    <p>Taman Ilmu tidak meminta nama asli anak. Nama di papan juara hanya nama panggilan. Rinciannya ada di <a href="../privasi.html">Kebijakan Privasi</a>.</p>
+  </div>
+
+  <h2>Kontak</h2>
+  <p>Saran, koreksi, atau pertanyaan dari guru sangat kami nantikan. Kontak resmi ada di <a href="https://brianarfi.com/kontak">brianarfi.com/kontak</a>.</p>
+
+  <footer><p class="meta">Taman Ilmu dibuat oleh Brian Arfi. <a href="../">Buka semua game</a>.</p></footer>
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var tombol = document.getElementById('tombol-proyektor');
+  function atur(hidup, ubahUrl) {
+    root.classList.toggle('proyektor', hidup);
+    tombol.setAttribute('aria-pressed', hidup ? 'true' : 'false');
+    tombol.textContent = 'Mode Proyektor: ' + (hidup ? 'nyala' : 'mati');
+    if (ubahUrl && window.history && history.replaceState) {
+      try { history.replaceState(null, '', hidup ? '?proyektor=1' : location.pathname); } catch (e) {}
+    }
+  }
+  var mulai = /[?&]proyektor=1(&|$)/.test(location.search);
+  atur(mulai, false);
+  tombol.addEventListener('click', function () { atur(!root.classList.contains('proyektor'), true); });
+
+  var status = document.getElementById('status-salin');
+  function fallback(teks) {
+    var ta = document.createElement('textarea');
+    ta.value = teks; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function salin(teks) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(teks).then(function () { return true; }, function () { return fallback(teks); });
+    }
+    return Promise.resolve(fallback(teks));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.salin'), function (b) {
+    b.addEventListener('click', function () {
+      var teks = document.getElementById(b.getAttribute('data-target')).textContent.trim();
+      salin(teks).then(function (ok) {
+        status.textContent = ok ? 'Pesan sudah disalin. Tinggal tempel di WhatsApp.' : 'Belum bisa menyalin otomatis. Tahan lalu salin teksnya secara manual.';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

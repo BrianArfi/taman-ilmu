@@ -76,7 +76,8 @@
         jumat,
         pasang,
         pasangIos,
-        TI.h('p', { class: 'ortu-note' }, 'Ada ' + total + ' game untuk jenjang TK dan SD: agama Islam, matematika, sains, dan logika.')));
+        TI.h('p', { class: 'ortu-note' }, 'Ada ' + total + ' game untuk jenjang TK dan SD: agama Islam, matematika, sains, dan logika.'),
+        TI.h('p', { class: 'ortu-note' }, 'Guru? ', TI.h('a', { href: 'guru/', onclick: () => TI.sfx('tap') }, 'Panduan untuk guru, mode proyektor, dan pesan untuk wali murid'), '.')));
     if (TI.PWA) TI.PWA.paint();
     return hal;
   }

@@ -4,10 +4,10 @@
      jadi versi baru tiba di kunjungan berikutnya. Panggilan API (papan, statistik, waitlist) beda origin,
      tidak pernah disentuh.
    - Naikkan V setiap rilis supaya cache lama dibuang. */
-const V = 'ti-sw-6';
+const V = 'ti-sw-7';
 
 function daftarAset(html, base) {
-  const out = new Set(['./', 'index.html', 'manifest.webmanifest']);
+  const out = new Set(['./', 'index.html', 'manifest.webmanifest', 'guru/']);
   const re = /(?:src|href)=["']([^"'#?]+)["']/g;
   let m;
   while ((m = re.exec(html))) {
@@ -47,10 +47,14 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return;
   e.respondWith((async () => {
     const cache = await caches.open(V);
+    // Navigasi ke beranda (./ atau index.html) dilayani cangkang aplikasi; halaman statis
+    // lain (guru/, game/..., kategori/..., privasi.html) disimpan dan dilayani apa adanya.
     const nav = req.mode === 'navigate';
-    const hit = await cache.match(nav ? new URL('index.html', self.registration.scope) : req, { ignoreSearch: nav });
+    const cangkang = nav && (url.pathname === new URL('./', self.registration.scope).pathname || url.pathname === new URL('index.html', self.registration.scope).pathname);
+    const kunci = cangkang ? new URL('index.html', self.registration.scope) : req;
+    const hit = await cache.match(kunci, { ignoreSearch: nav });
     const jaringan = fetch(req).then((res) => {
-      if (res && res.ok && res.type === 'basic') cache.put(nav ? new URL('index.html', self.registration.scope) : req, res.clone());
+      if (res && res.ok && res.type === 'basic') cache.put(kunci, res.clone());
       return res;
     }).catch(() => null);
     if (hit) { e.waitUntil(jaringan); return hit; }

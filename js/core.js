@@ -4,6 +4,9 @@
 (function () {
   'use strict';
 
+  // Mode proyektor (?proyektor=1): kelas diproyeksikan, huruf dan tombol besar, kontras tinggi.
+  try { if (/[?&]proyektor=1(&|$)/.test(location.search)) document.documentElement.classList.add('proyektor'); } catch (e) { /* tanpa query */ }
+
   const STORE = 'tamanIlmu.v1'; // mirror: tetap ditulis supaya uji otomatis dan cache tab lama tetap kebaca
   const STORE2 = 'tamanIlmu.v2'; // state gamifikasi penuh (XP, plays, profil, pekan, streak)
   const CATS = {
