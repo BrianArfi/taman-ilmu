@@ -83,6 +83,32 @@
     } catch (e) { /* statistik gagal tidak boleh mengganggu main */ }
   }
 
+  // Corong kelas: hitungan anonim tanpa kode pemain, maksimal sekali per perangkat per hari.
+  function corong(event, tempat) {
+    if (!online()) return;
+    try {
+      const k = event + ':' + (tempat || ''), dk = dayKey();
+      S.corong = S.corong || {};
+      if (S.corong[k] === dk) return;
+      S.corong[k] = dk;
+      save();
+      const body = { event, tempat: tempat || '' };
+      if (mySrc) body.src = mySrc;
+      fetch(CFG.BOARD_URL + '/stats/corong', {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body),
+      }).catch(() => {});
+    } catch (e) { /* statistik gagal tidak boleh mengganggu main */ }
+  }
+  // Ajakan kelas dihitung setelah benar-benar masuk layar.
+  function lihatAjakan(el, tempat) {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => {
+      if (es.some((x) => x.isIntersecting)) { io.disconnect(); corong('promo_view', tempat); }
+    }, { threshold: 0.6 });
+    io.observe(el);
+  }
+
   function track(name, d) {
     d = d || {};
     try {
@@ -337,7 +363,7 @@
     return app;
   }
 
-  TI.Stats = { track, summary, fetchPopuler, fetchRingkasan };
+  TI.Stats = { track, summary, fetchPopuler, fetchRingkasan, corong, lihatAjakan };
   TI.VIEWS = TI.VIEWS || {};
   TI.VIEWS.statistik = render;
 })();

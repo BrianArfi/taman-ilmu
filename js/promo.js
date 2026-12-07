@@ -48,6 +48,7 @@
           el.remove();
         } }, '✕'));
     if (TI.Stats) TI.Stats.track('promo_view', { id: p.id });
+    if (TI.Stats && p.url === '#/kelas') TI.Stats.lihatAjakan(el, 'banner');
     return el;
   }
 
@@ -68,7 +69,7 @@
       const salah = TI.h('p', { class: 'wl-err', role: 'alert' }, '');
       const form = TI.h('form', { class: 'wl-form', onsubmit: (e) => {
         e.preventDefault();
-        if (Number(inp.value) === a * b) tampilForm();
+        if (Number(inp.value) === a * b) { if (TI.Stats) TI.Stats.corong('gate_pass'); tampilForm(); }
         else { salah.textContent = 'Belum tepat, coba lagi ya.'; inp.value = ''; }
       } },
         TI.h('p', { class: 'wl-label' }, 'Khusus orang tua. Berapa ' + a + ' × ' + b + '?'), inp, salah,
@@ -95,7 +96,7 @@
             signal: AbortSignal.timeout(8000) });
           const j = await r.json();
           if (!j.ok) { pesan.textContent = j.error || 'Gagal mendaftar, coba lagi.'; kirim.disabled = false; return; }
-          if (TI.Stats) TI.Stats.track('promo_click', { id: 'kelas-waitlist' });
+          if (TI.Stats) { TI.Stats.track('promo_click', { id: 'kelas-waitlist' }); TI.Stats.corong('submit_ok'); }
           waitlistBox.replaceChildren(TI.h('p', { class: 'wl-ok', role: 'status' },
             j.sudah_terdaftar ? 'Kamu sudah terdaftar. Kami kabari begitu jadwal dan biaya siap.' : 'Terima kasih! Kamu masuk daftar tunggu. Kami kabari begitu jadwal dan biaya siap. Tidak ada tagihan sekarang.'));
         } catch (err) { pesan.textContent = 'Koneksi bermasalah, coba lagi.'; kirim.disabled = false; }
@@ -106,6 +107,7 @@
         TI.h('label', { class: 'wl-check' }, setuju, TI.h('span', null, ' Saya orang tua/wali dan setuju dihubungi tentang kelas ini lewat WhatsApp atau email. Data hanya untuk itu dan bisa dihapus kapan saja. ', TI.h('a', { href: 'privasi.html', target: '_blank', rel: 'noopener' }, 'Baca kebijakan privasi'))),
         pesan, kirim);
       waitlistBox.replaceChildren(form); nama.focus();
+      if (TI.Stats) TI.Stats.corong('form_view');
     }
     const daftar = TI.h('button', { type: 'button', class: 'ti-btn kelas-cta', onclick: () => {
       TI.sfx('tap');

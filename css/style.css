@@ -473,11 +473,12 @@ button, a, [role="button"], .choice, input[type="range"] { touch-action: manipul
 
 /* ---------- hasil ---------- */
 .result {
-  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px;
+  position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; padding: 20px; overflow-y: auto;
   background: rgba(43, 45, 66, 0.45);
   animation: ti-fade var(--dur-modal) var(--ease-out);
 }
 .result-card {
+  margin: auto 0; flex-shrink: 0;
   width: min(100%, 460px); padding: 26px 22px 22px; border-radius: 28px; background: var(--card); text-align: center;
   box-shadow: 0 8px 0 var(--shadow);
   animation: ti-pop var(--dur-modal) var(--ease-out);
@@ -595,6 +596,11 @@ button, a, [role="button"], .choice, input[type="range"] { touch-action: manipul
 .ortu-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; text-align: left; font-size: 1.05rem; }
 .ortu-cta { margin-top: 6px; }
 .ortu-note { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.ortu-kelas { display: grid; gap: 4px; justify-items: center; padding: 12px 14px; border-radius: 16px; background: #fff4cc; color: #3b2f2f; }
+.ortu-kelas p { margin: 0; }
+.result-ortu { margin: 16px 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+.result-ortu a { display: inline-block; padding: 8px 4px; color: inherit; font-weight: 700; text-decoration: underline; }
+html.proyektor .result-ortu { display: none; }
 
 /* ---------- kunci orang tua ---------- */
 .gate-overlay { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(43, 45, 66, 0.55); }

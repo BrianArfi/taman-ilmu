@@ -1178,6 +1178,11 @@
         saveState();
       }
     }
+    // Ajakan kecil untuk orang tua, baru muncul setelah 3 game berbeda selesai.
+    const tamat = Object.keys(state.stars).filter((id) => Object.values(state.stars[id] || {}).some((v) => v > 0)).length;
+    const ajakOrtu = tamat >= 3 ? h('p', { class: 'result-ortu' }, 'Ayah/Bunda, ada daftar tunggu kelas bikin game untuk anak. ',
+      h('a', { href: '#/kelas', onclick: () => { sfx('tap'); if (TI.Stats) TI.Stats.track('promo_click', { id: 'hasil-kelas' }); } }, 'Lihat kelasnya')) : null;
+    if (ajakOrtu && TI.Stats) TI.Stats.lihatAjakan(ajakOrtu, 'hasil');
     const dlg = h('div', { class: 'result', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Hasil' },
       h('div', { class: 'result-card' },
         big,
@@ -1194,7 +1199,8 @@
         duelUi,
         h('h2', null, msg),
         opts.lesson ? h('p', { class: 'result-lesson' }, h('b', null, 'Pelajaran hari ini: '), opts.lesson) : null,
-        h('div', { class: 'result-actions' }, again, share, tantang, fam, kelas, kartu, story, serti, menu)));
+        h('div', { class: 'result-actions' }, again, share, tantang, fam, kelas, kartu, story, serti, menu),
+        ajakOrtu));
     els.shell.append(dlg);
     again.focus({ preventScroll: true });
     // Perayaan penuh untuk 2-3 bintang; 1 bintang (mis. kalah balapan) cukup disemangati.

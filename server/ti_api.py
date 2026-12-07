@@ -33,6 +33,11 @@ SNAP_FIELDS = ("visits", "days_active", "plays", "finishes", "stars", "shares",
                "challenges", "cards")
 SRC_RE = re.compile(r"^[a-z0-9_-]{1,30}$")
 SNAP_MAX = 1000000  # counter kumulatif seumur hidup per perangkat
+# Corong kelas: hanya hitungan agregat per hari. Tidak ada player_id atau IP yang disimpan.
+FUNNEL_EVENTS = ("promo_view", "gate_pass", "form_view", "submit_ok")
+FUNNEL_PLACES = ("", "banner", "orangtua", "hasil")
+RATE_FUNNEL = {"ip": 60, "all": 5000}  # per hari WIB, IP hanya di memori
+FUNNEL_SRC_MAX = 40  # label kanal berbeda per hari, sisanya digabung ke "lain"
 
 _rate_lock = threading.Lock()
 _rate = {}  # key -> (wib_date, count)
@@ -153,6 +158,15 @@ def init_db():
                  player_id TEXT PRIMARY KEY,
                  src TEXT NOT NULL,
                  first_seen TEXT NOT NULL)"""
+        )
+        c.execute(
+            """CREATE TABLE IF NOT EXISTS ti_funnel (
+                 day TEXT NOT NULL,
+                 event TEXT NOT NULL,
+                 place TEXT NOT NULL,
+                 src TEXT NOT NULL,
+                 n INTEGER NOT NULL,
+                 PRIMARY KEY (day, event, place, src))"""
         )
 
 
@@ -320,6 +334,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.post_event()
             if u.path == "/waitlist":
                 return self.post_waitlist()
+            if u.path == "/stats/corong":
+                return self.post_funnel()
             if u.path != "/score":
                 return self._json(404, {"ok": False, "error": "path tidak ada"})
             b, gagal = self._read_json(MAX_BODY)
@@ -478,6 +494,34 @@ class Handler(BaseHTTPRequestHandler):
             )
         return self._json(200, {"ok": True})
 
+    def post_funnel(self):
+        b, gagal = self._read_json(256)
+        if gagal:
+            return
+        if not isinstance(b, dict) or b.get("event") not in FUNNEL_EVENTS:
+            return self._json(400, {"ok": False, "error": "event tidak dikenal"})
+        place = b.get("tempat", "")
+        if place not in FUNNEL_PLACES:
+            return self._json(400, {"ok": False, "error": "tempat tidak dikenal"})
+        src = b.get("src")
+        src = src.lower() if isinstance(src, str) and SRC_RE.match(src.lower()) else ""
+        xff = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
+        if not rate_ok("f:" + xff, RATE_FUNNEL["ip"]) or not rate_ok("f-all", RATE_FUNNEL["all"]):
+            return self._json(429, {"ok": False, "error": "kebanyakan kirim"})
+        day = now_wib().date().isoformat()
+        with db() as c:
+            if src:
+                seen = {r["src"] for r in c.execute(
+                    "SELECT DISTINCT src FROM ti_funnel WHERE day=?", (day,))}
+                if src not in seen and len(seen) >= FUNNEL_SRC_MAX:
+                    src = "lain"
+            c.execute(
+                "INSERT INTO ti_funnel (day, event, place, src, n) VALUES (?,?,?,?,1)"
+                " ON CONFLICT(day, event, place, src) DO UPDATE SET n = n + 1",
+                (day, b["event"], place, src),
+            )
+        return self._json(200, {"ok": True})
+
     def post_waitlist(self):
         # Waitlist kelas: hanya data ORANG TUA (nama panggilan + WA/email), dengan persetujuan.
         b, gagal = self._read_json(2048)
@@ -546,8 +590,22 @@ class Handler(BaseHTTPRequestHandler):
             wl = c.execute("SELECT COUNT(*) n FROM ti_waitlist").fetchone()["n"]
             sources = {r["src"]: r["n"] for r in c.execute(
                 "SELECT src, COUNT(*) n FROM ti_sources GROUP BY src ORDER BY n DESC, src LIMIT 100")}
+        corong = {"total": {e: 0 for e in FUNNEL_EVENTS},
+                  "today": {e: 0 for e in FUNNEL_EVENTS}, "tempat": {}, "sources": {}}
+        with db() as c:
+            for r in c.execute("SELECT day, event, place, src, n FROM ti_funnel"):
+                e, n = r["event"], r["n"]
+                if e not in corong["total"]:
+                    continue
+                corong["total"][e] += n
+                if r["day"] == day:
+                    corong["today"][e] += n
+                for group, key in (("tempat", r["place"]), ("sources", r["src"])):
+                    if key:
+                        d = corong[group].setdefault(key, {})
+                        d[e] = d.get(e, 0) + n
         return self._json(200, {
-            "ok": True, "waitlist": wl, "sources": sources,
+            "ok": True, "waitlist": wl, "sources": sources, "corong": corong,
             "visitors": tot["v"], "plays": tot["p"],
             "finishes": tot["f"], "shares": tot["s"],
             "day": {"date": day, "players": ev_day["p"], "plays": ev_day["n"],

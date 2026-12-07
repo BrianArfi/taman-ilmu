@@ -50,6 +50,13 @@
       ? TI.h('span', { class: 'ortu-pasang' },
         TI.h('p', { class: 'ortu-note' }, '📲 Pasang ke Layar Utama: ketuk Bagikan di Safari, lalu Tambah ke Layar Utama.'),
         TI.Share ? TI.h('button', { type: 'button', class: 'ti-btn is-ghost ortu-cta', onclick: () => { TI.sfx('tap'); TI.Share.panduanPasang(); } }, '📖 Panduan pasang ke WA-ku') : null) : null;
+    const kelasAjak = TI.h('div', { class: 'ortu-kelas' },
+      TI.h('p', null, 'Untuk anak 7 sampai 12 tahun, kami membuka daftar tunggu kelas bikin game sendiri.'),
+      TI.h('a', { class: 'ti-btn is-ghost ortu-cta', href: '#/kelas', onclick: () => {
+        TI.sfx('tap');
+        if (TI.Stats) TI.Stats.track('promo_click', { id: 'orangtua-kelas' });
+      } }, 'Lihat Kelas Bikin Game'));
+    if (TI.Stats) TI.Stats.lihatAjakan(kelasAjak, 'orangtua');
     const bukti = TI.h('p', { class: 'ortu-note' });
     if (TI.Stats && TI.Stats.fetchRingkasan) {
       Promise.all([TI.Stats.fetchRingkasan(), TI.Stats.fetchPopuler ? TI.Stats.fetchPopuler('week') : null]).then(([g, pop]) => {
@@ -70,6 +77,7 @@
         TI.h('p', { class: 'ortu-lead' }, 'Taman Ilmu dibuat supaya anak main sambil belajar dan orang tua tetap tenang. Tanpa jebakan klik, tanpa tagihan kaget.'),
         bukti,
         TI.h('ul', { class: 'ortu-list' }, POIN.map((p) => TI.h('li', null, p))),
+        kelasAjak,
         ajak,
         ajakOrtu,
         salin,
