@@ -78,7 +78,7 @@
     }
     function tampilForm() {
       const nama = TI.h('input', { type: 'text', class: 'wl-input', maxlength: '60', autocomplete: 'name', required: 'required', 'aria-label': 'Nama orang tua' });
-      const kontak = TI.h('input', { type: 'text', class: 'wl-input', maxlength: '80', autocomplete: 'email', required: 'required', placeholder: 'No. WA atau email', 'aria-label': 'WhatsApp atau email' });
+      const kontak = TI.h('input', { type: 'text', class: 'wl-input', maxlength: '80', autocomplete: 'tel', required: 'required', placeholder: 'No. WA atau email', 'aria-label': 'WhatsApp atau email' });
       const usia = TI.h('select', { class: 'wl-input', 'aria-label': 'Usia anak' },
         ...[7, 8, 9, 10, 11, 12, 6, 5, 4].map((n) => TI.h('option', { value: String(n) }, n + ' tahun')));
       const setuju = TI.h('input', { type: 'checkbox', id: 'wl-setuju' });
@@ -91,11 +91,17 @@
         if (location.protocol === 'file:' || !CFG.BOARD_URL) { pesan.textContent = 'Pendaftaran hanya bisa dari situs resmi.'; return; }
         kirim.disabled = true;
         try {
-          const r = await fetch(CFG.BOARD_URL + '/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          // text/plain = permintaan "simple", tanpa preflight. Jawaban OPTIONS server tidak membawa header CORS,
+          // jadi dengan application/json browser memblokir POST dan tidak ada pendaftaran yang sampai.
+          const r = await fetch(CFG.BOARD_URL + '/waitlist', { method: 'POST', headers: { 'Content-Type': 'text/plain' },
             body: JSON.stringify({ nama: nama.value, kontak: kontak.value, usia: Number(usia.value), setuju: true, src: srcParam }),
-            signal: AbortSignal.timeout(8000) });
+            signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined });
           const j = await r.json();
-          if (!j.ok) { pesan.textContent = j.error || 'Gagal mendaftar, coba lagi.'; kirim.disabled = false; return; }
+          if (!j.ok) {
+            // Server saat ini menolak semua email (titiknya ikut dibuang saat validasi): beri jalan keluar yang jelas.
+            pesan.textContent = r.status === 400 && kontak.value.includes('@') ? 'Maaf, di sini belum bisa pakai email. Isi nomor WhatsApp dulu ya.' : (j.error || 'Gagal mendaftar, coba lagi.');
+            kirim.disabled = false; return;
+          }
           if (TI.Stats) { TI.Stats.track('promo_click', { id: 'kelas-waitlist' }); TI.Stats.corong('submit_ok'); }
           waitlistBox.replaceChildren(TI.h('p', { class: 'wl-ok', role: 'status' },
             j.sudah_terdaftar ? 'Kamu sudah terdaftar. Kami kabari begitu jadwal dan biaya siap.' : 'Terima kasih! Kamu masuk daftar tunggu. Kami kabari begitu jadwal dan biaya siap. Tidak ada tagihan sekarang.'));
@@ -112,6 +118,7 @@
     const daftar = TI.h('button', { type: 'button', class: 'ti-btn kelas-cta', onclick: () => {
       TI.sfx('tap');
       if (TI.Stats) TI.Stats.track('promo_click', { id: 'kelas-daftar' });
+      daftar.remove(); // supaya tidak ada dua tombol bernama sama, dan form yang sudah diisi tidak ter-reset
       tampilGerbang();
     } }, 'Masuk Daftar Tunggu');
     return TI.page('Bikin Game Sendiri!', 'Kelas online untuk anak: dari main game jadi bikin game.',
