@@ -291,7 +291,9 @@ class Handler(BaseHTTPRequestHandler):
         print("%s %s" % (self.address_string(), fmt % args), flush=True)
 
     def do_OPTIONS(self):
-        self._text(204, "")
+        # Preflight harus membawa header CORS yang sama dengan jawaban POST, kalau tidak browser memblokir.
+        self._body = b""
+        self._headers(204, ctype="text/plain; charset=utf-8")
 
     def do_GET(self):
         u = urlparse(self.path)
@@ -533,7 +535,9 @@ class Handler(BaseHTTPRequestHandler):
         if not rate_ok("w:" + xff, 8):
             return self._json(429, {"ok": False, "error": "kebanyakan kirim"})
         name = re.sub(r"\s+", " ", str(b.get("nama") or "")).strip()[:60]
-        contact = re.sub(r"[\s\-().]", "", str(b.get("kontak") or ""))[:80]
+        raw = str(b.get("kontak") or "")
+        # Email: hanya spasi yang dibuang (titik dan strip bagian alamat). Nomor WA tetap dinormalkan.
+        contact = re.sub(r"\s" if "@" in raw else r"[\s\-().]", "", raw)[:80]
         age = b.get("usia")
         src = re.sub(r"[^a-z0-9_-]", "", str(b.get("src") or "")[:30].lower()) or "langsung"
         if len(name) < 2:
