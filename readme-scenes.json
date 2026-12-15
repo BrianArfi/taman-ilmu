@@ -1,0 +1,52 @@
+{
+  "theme": {
+    "paper": "#FFF8EC",
+    "field": "#0B7D57",
+    "ink": "#2B2D42",
+    "signal": "#FFC93C",
+    "warn": "#E5484D"
+  },
+  "scenes": [
+    {
+      "name": "how-it-works",
+      "template": "how-it-works",
+      "gif": "docs/how-it-works.gif",
+      "seconds": 12,
+      "alt": "Diagram animasi empat langkah. 1, pilih jenjang TK atau SD, tingkat sulitnya ikut berubah. 2, main: soal dibacakan, anak menjawab, menggeser, atau menyusun. 3, disorot, kumpulkan bintang untuk naik level dan dapat lencana. 4, buka game baru, dan ada satu game gratis tiap hari. Di bawahnya: besok ada Game Tantangan Hari Ini yang baru.",
+      "data": {
+        "title": "Cara main",
+        "steps": [
+          {
+            "title": "Pilih jenjang",
+            "items": [
+              "TK atau SD",
+              "Tingkat sulitnya ikut berubah"
+            ]
+          },
+          {
+            "title": "Main",
+            "items": [
+              "Soal dibacakan",
+              "Jawab, geser, atau susun"
+            ]
+          },
+          {
+            "title": "Kumpulkan bintang",
+            "highlight": true,
+            "items": [
+              "Naik level",
+              "Dapat lencana"
+            ]
+          },
+          {
+            "title": "Buka game baru",
+            "items": [
+              "Satu game gratis tiap hari"
+            ]
+          }
+        ],
+        "loop": "Besok ada Game Tantangan Hari Ini yang baru."
+      }
+    }
+  ]
+}

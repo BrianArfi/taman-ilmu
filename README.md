@@ -1,8 +1,20 @@
 # Taman Ilmu
 
-100 mini game edukatif untuk anak TK dan SD: Agama Islam, Matematika, Sains, dan Logika. Web statis, tanpa install, tanpa iklan pihak ketiga, tanpa data pribadi.
+**99 game belajar untuk anak TK dan SD, langsung main di browser.** Agama Islam, matematika, sains, dan logika. Gratis, tanpa install, tanpa akun, tanpa iklan pihak ketiga.
+
+![Tur animasi di layar HP. Daftar game terbuka, lalu lima game tampil bergantian: Tebak Huruf Hijaiyah, Bagi Martabak untuk pecahan, Rangkaian Listrik dengan lampu dan saklar, Arah Kiblat dengan sajadah yang diputar, dan Sudoku Mini dengan bentuk warna.](docs/tour.gif)
+
+**Main sekarang:** https://brianarfi.github.io/taman-ilmu/
+
+## Cocok buat siapa
+
+- **Anak yang belum lancar baca.** Tiap soal dibacakan dengan suara.
+- **Orang tua** yang mau anaknya main tanpa perlu bikin akun.
+- **Guru TK, SD, dan TPA** yang butuh game singkat buat dipakai di kelas.
 
 ## Cara main
+
+![Diagram animasi empat langkah. 1, pilih jenjang TK atau SD, tingkat sulitnya ikut berubah. 2, main: soal dibacakan, anak menjawab, menggeser, atau menyusun. 3, disorot, kumpulkan bintang untuk naik level dan dapat lencana. 4, buka game baru, dan ada satu game gratis tiap hari. Di bawahnya: besok ada Game Tantangan Hari Ini yang baru.](docs/how-it-works.gif)
 
 Buka https://brianarfi.github.io/taman-ilmu/ (atau klik dua kali `index.html` untuk main offline). Pilih jenjang **TK** atau **SD** di pojok atas; semua game menyesuaikan tingkat kesulitannya. Bintang tersimpan di browser per jenjang.
 
@@ -13,15 +25,15 @@ Buka https://brianarfi.github.io/taman-ilmu/ (atau klik dua kali `index.html` un
 
 ## Level, lencana, papan juara
 
-Anak naik level (Kecambah sampai Penjaga Taman) dari XP: menyelesaikan game, memperbaiki rekor bintang, dan rajin main tiap hari. Game terkunci terbuka berantai setelah game sebelumnya di kategori yang sama dapat bintang, jadi ada tantangan yang bisa dikejar. Ada 21 lencana, tantangan pekan yang berotasi, dan bonus semangat harian.
+Anak naik level (Kecambah sampai Penjaga Taman) dari XP: menyelesaikan game, memperbaiki rekor bintang, dan rajin main tiap hari. Game terkunci terbuka satu per satu setelah game sebelumnya di kategori yang sama dapat bintang, jadi ada tantangan yang bisa dikejar. Ada 25 lencana, tantangan pekan yang ganti-ganti, dan bonus semangat harian.
 
 Papan juara (tombol 🏆) punya dua mode: **Pekan Ini** (reset tiap Senin) dan **Sepanjang Waktu**, dipisah TK dan SD. Butuh internet; tanpa internet semua game tetap jalan penuh. Nama di papan cuma panggilan 2-16 huruf (boleh emoji bintang dan sejenisnya), tanpa nama asli; papan tidak minta akun dan hanya menyimpan ID acak di browser.
 
 ## Bagikan, tantang, pamer
 
-- Tombol **📣 Bagikan** di layar hasil dan di lencana, plus **📣 Ajak teman main** di bawah menu. Di HP langsung buka lembar bagikan (WhatsApp dan sebagainya), di komputer teksnya tersalin tinggal tempel. Link yang dibagikan membawa nama pengundang, dan teman yang buka melihat sapaan di beranda. Berbagi pertama tiap hari memberi +5 XP.
+- Tombol **📣 Bagikan** di layar hasil dan di lencana, plus **📣 Ajak teman main** di bawah menu. Di HP langsung muncul menu bagikan (WhatsApp dan sebagainya), di komputer teksnya tersalin tinggal tempel. Link yang dibagikan membawa nama pengundang, dan teman yang buka melihat sapaan di beranda. Berbagi pertama tiap hari memberi +5 XP.
 - Tombol **🏆 Tantang** di layar hasil: bagikan link tantangan berisi game dan skormu. Teman yang buka melihat banner "siapa menantangmu di game apa" dan bisa langsung terima.
-- Tombol **🖼️ Kartu** di layar hasil: bikin gambar kartu pamer (judul game, bintang, nama, level) untuk status WhatsApp atau IG. Di HP langsung terbagi, di komputer gambarnya terunduh dan teksnya tersalin.
+- Tombol **🖼️ Kartu** di layar hasil: bikin gambar kartu pamer (judul game, bintang, nama, level) untuk status WhatsApp atau IG. Di HP langsung bisa dibagikan, di komputer gambarnya terunduh dan teksnya tersalin.
 - Tombol **🔥 Pamer Rajin** di footer beranda: pamer sudah berapa hari berturut-turut main.
 
 ## Statistik
@@ -34,7 +46,7 @@ Kontrak endpoint server (opsional, best-effort): `POST /stats` menerima body JSO
 
 Banner di atas beranda diisi dari `TI_CONFIG.PROMOS` (berputar tiap hari, bisa ditutup sampai besok). Isi awal: kelas **Bikin Game Sendiri** untuk anak, landing di `#/kelas`. Isi `KELAS_URL` di `js/config.js` dengan tautan pendaftaran (misalnya WhatsApp); kalau kosong, tombol Daftar menampilkan "segera dibuka".
 
-## Isi (100 game)
+## Isi (99 game)
 
 Gelombang 1-2 (1-50):
 
@@ -59,13 +71,15 @@ Gelombang 1-2 (1-50):
 Gelombang 3 (51-100, rincian di `SPEC.md` bagian 9):
 
 - Islam: Buru Asmaul Husna, Tertib Gerakan Shalat, Tebak Nabi dari Petunjuk, Takar Zakat Fitrah, Sehari Berpuasa, Lari ke Masjid, Pasangan Doa, Kapan Shalatnya, Warung Sedekah, Urut Kisah Nabi, Halal atau Haram, Tabung Infaq.
-- Matematika: Balap Kali-kali, Pizza Pecahan, Menara Pola, Kembalian Kilat, Buru Bentuk, Tebak Berat, Lompat Bintang, Bagi Permen, Jam Cocok, Sortir Bangun, Toples Tebakan, Belah Buah Hitung.
-- Sains: Pancing Magnet, Roket Air, Tebak Bayangan, Rumah Makhluk, Koper Cuaca, Tubuhku, Tebak Bunyi, Daur Hidup Kacang, Mendarat di Bulan, Katrol dan Tuas, Sambung Pipa, Penunjuk Arah, Siang atau Malam.
+- Matematika: Balap Kali-kali, Pizza Pecahan, Menara Pola, Kembalian Kilat, Buru Bentuk, Tebak Berat, Lompat Bintang, Bagi Permen, Jam Cocok, Sortir Bangun, Belah Buah Hitung.
+- Sains: Pancing Magnet, Roket Air, Tebak Bayangan, Rumah Makhluk, Koper Cuaca, Tubuhku, Tebak Bunyi, Daur Hidup Kacang, Mendarat di Bulan, Katrol dan Tuas, Sambung Pipa, Penunjuk Arah.
 - Logika: Tebak Kode Warna, Labirin Es, Tangram Rumah, Parkir Pintar, Balik dan Ingat, Cermin Pola, Sambung Kabel, Teka-teki Siapa, Balok yang Pas, Pola Angka, Lawan Kata, Mana yang Beda, Raja Taman.
 
-Gelombang 4 (101+, di luar target awal 100):
+Gelombang 4:
 
-- Logika: Banjir Warna (101), Padamkan Lampu (102).
+- Logika: Padamkan Lampu (102).
+
+Tiga game disembunyikan dulu dari menu: Toples Tebakan (73), Siang atau Malam (87), dan Banjir Warna (101).
 
 ## Struktur
 
